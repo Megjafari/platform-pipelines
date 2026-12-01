@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.3.2](https://github.com/Megjafari/platform-pipelines/compare/v1.3.1...v1.3.2) (2026-12-01)
+
+
+### Bug Fixes
+
+* retry tool downloads in the workflows ([9f8bcbe](https://github.com/Megjafari/platform-pipelines/commit/9f8bcbeced7f5b2cea7ee8c86e5ccac0a1cba03e))
+* retry tool downloads in the workflows ([56ccc58](https://github.com/Megjafari/platform-pipelines/commit/56ccc5825d765bedf65b2bae3cd32051bbae0825))
+
 ## [1.3.1](https://github.com/Megjafari/platform-pipelines/compare/v1.3.0...v1.3.1) (2026-11-19)
 
 
