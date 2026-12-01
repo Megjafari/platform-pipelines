@@ -52,7 +52,9 @@ jobs:
           VERSION: ${{ inputs.actionlint-version }}
         run: |
           cd "$RUNNER_TEMP"
-          bash <(curl -fsSL "https://raw.githubusercontent.com/rhysd/actionlint/v${VERSION}/scripts/download-actionlint.bash") "${VERSION}"
+          script="https://raw.githubusercontent.com/rhysd/actionlint/v${VERSION}/scripts/download-actionlint.bash"
+          curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 -o download-actionlint.bash "${script}"
+          bash download-actionlint.bash "${VERSION}"
       - name: Run actionlint
         run: '"$RUNNER_TEMP/actionlint" -color'
 
@@ -91,8 +93,8 @@ jobs:
           cd "$RUNNER_TEMP"
           base="https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}"
           archive="gitleaks_${VERSION}_linux_x64.tar.gz"
-          curl -fsSLO "${base}/${archive}"
-          curl -fsSLO "${base}/gitleaks_${VERSION}_checksums.txt"
+          curl -fsSLO --retry 3 --retry-all-errors --retry-delay 2 "${base}/${archive}"
+          curl -fsSLO --retry 3 --retry-all-errors --retry-delay 2 "${base}/gitleaks_${VERSION}_checksums.txt"
           grep " ${archive}\$" "gitleaks_${VERSION}_checksums.txt" | sha256sum -c -
           tar -xzf "${archive}" gitleaks
       - name: Run gitleaks
